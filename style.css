@@ -2,6 +2,7 @@
     --main-color: #d3ad7f;
     --black: #13131a;
     --bg: #010103;
+    --gray: rgba(255,255,255,0.3);
     --border: 0.1rem solid rgba(255,255,255,0.3);
     font-size: 10px;
 }
@@ -18,7 +19,7 @@
 }
 
 body {
-    background-color: var(--bg);
+    background: linear-gradient(to bottom, #010103, #d3ad7f);
 }
 
 section {
@@ -28,6 +29,7 @@ section {
 }
 
 .header {
+    background-color: var(--bg);
     position: fixed;
     top: 0;
     left: 0;
@@ -72,4 +74,147 @@ section {
 .header section a img {
     background-color: #fff;
     border-radius: 50%;
+}
+
+.home-container {
+    display: flex;
+    justify-content: center;
+}
+
+.home-container .inner {
+    background-color: var(--black);
+    width: 85vw;
+    background-position: center;       /* mantém centralizada */
+    background-repeat: no-repeat;      /* não repete */
+    overflow: hidden;  /* esconde a parte que passa */
+    background-size: contain;          /* ajusta a imagem sem cortar */
+    border-left: 1rem groove var(--gray);
+    border-right: 1rem ridge var(--gray);
+}
+
+.home-container h3 {
+    color: #fff;
+    font-size: 6rem;
+}
+
+.home-container p {
+    font-size: 2rem;
+    color: #fff;
+}
+
+.about-wrapper {
+    display: flex;
+    flex-direction: column; /* empilha os elementos */
+    align-items: flex-start; /* deixa à esquerda */
+    padding: 2rem;
+    gap: 1.5rem; /* espaço entre os parágrafos */
+}
+
+.about-text {
+    display: flex;
+    flex-direction: column; /* empilha os <p> */
+    gap: 1rem;
+    width: 100%;
+}
+
+.about-text p {
+    margin: 4;
+}
+
+.prog-scroll {
+    display: flex;
+    justify-content: center;
+    width: 100%;       /* largura do container */
+    overflow: hidden;  /* esconde a parte que passa */
+}
+
+.prog-icons {
+    display: flex;
+    justify-content: center;
+    gap: 120px;         /* espaço entre ícones */
+}
+
+
+.btn {
+    background-color: var(--main-color);
+    color: #fff;
+    padding: 1rem 3rem;
+    font-size: 1.7rem;
+    cursor: pointer;
+    margin-top: 1rem;
+}
+
+
+
+.projects-container {
+    display: flex;
+    justify-content: center;
+    
+}
+
+.projects-container .inner{
+    background-color: var(--black);
+    width: 85vw;
+    background-position: center;       /* mantém centralizada */
+    background-repeat: no-repeat;      /* não repete */
+    background-size: contain;          /* ajusta a imagem sem cortar */
+    border-left: 1rem groove var(--gray);
+    border-right: 1rem ridge var(--gray);
+    
+}
+
+.inner section {
+    display: flex;
+    align-items: center;
+    min-height: 85vh;
+}
+
+.content {
+    max-width: 100rem;
+}
+
+.content h3 {
+    color: #fff;
+    font-size: 6rem;
+}
+
+.content p {
+    font-size: 2rem;
+    color: #fff;
+}
+
+.social-scroll .inner {
+    background-color: var(--bg);
+    width: 85vw;
+    background-position: center;       /* mantém centralizada */
+    background-repeat: no-repeat;      /* não repete */
+    overflow: hidden;  /* esconde a parte que passa */
+    background-size: contain;          /* ajusta a imagem sem cortar */
+    border-left: 1rem groove var(--gray);
+    border-right: 1rem ridge var(--gray);
+}
+
+.social-scroll {
+    display: flex;
+    justify-content: center;
+    width: 100%;       /* largura do container */
+    overflow: hidden;  /* esconde a parte que passa */
+}
+
+.social-icons {
+    display: flex;
+    gap: 220px;         /* espaço entre ícones */
+    animation: scroll 10s linear infinite; /* animação rolante */
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.social-icons img {
+    width: 50px;       /* tamanho dos ícones */
+    height: 50px;
+}
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); } /* ajusta dependendo do total de ícones */
 }
